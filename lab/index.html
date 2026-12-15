@@ -21,9 +21,18 @@ a{color:var(--accent)}
 .progress{font-weight:700;color:var(--accent);background:#fff1e4;border-radius:12px;padding:12px 16px}
 .card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
+<a class="skip" href="#content">본문 바로가기</a>
+<nav class="site-nav" aria-label="주 메뉴"><div class="wrap">
+<a class="brand" href="/">케이 사이언스 <span>K-Science</span></a>
+<ul>
+<li><a class="item" href="/lab/" aria-current="page">실험실</a></li>
+<li><a class="item" href="/principles/">원리</a></li>
+</ul>
+</div></nav>
+<main id="content">
 <p><a href="/">← 케이 사이언스 홈으로</a></p>
 <h1>가상 과학실험실</h1>
 <p class="sub">브라우저에서 바로 조작하는 시뮬레이션 실험 모음입니다. 변수를 바꾸고 결과를 예측·확인하는 탐구 활동에 활용해 보세요.</p>
@@ -35,6 +44,10 @@ a{color:var(--accent)}
 </div>
 <p class="sub">실험은 계속 추가될 예정입니다. 문의: <a href="mailto:meister8819@gmail.com">meister8819@gmail.com</a></p>
 </main>
+<footer class="site-footer">
+<nav aria-label="하단 메뉴"><a href="/lab/">실험실</a><a href="/principles/">원리 라이브러리</a><a href="mailto:meister8819@gmail.com">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">서비스 약관</a></nav>
+<p>© 케이 사이언스 (K-Science)</p>
+</footer>
 <script src="/assets/game.js"></script>
 <script>Game.mountProgress();</script>
 </body>

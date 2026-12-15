@@ -28,16 +28,33 @@ footer a{color:var(--muted)}
 .app-note h3{font-size:15px;margin:24px 0 4px;color:var(--ink)}
 
 .progress{font-weight:700;color:var(--accent);background:#fff1e4;border-radius:12px;padding:12px 16px}
+.today{background:#fff;border:2px solid var(--accent);border-radius:16px;padding:18px 20px;margin:18px 0}
+.today-label{margin:0;color:var(--accent);font-weight:700;font-size:14px}
+.today a{color:var(--ink)}
 .card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#content">본문 바로가기</a>
+<nav class="site-nav" aria-label="주 메뉴"><div class="wrap">
+<a class="brand" href="/">케이 사이언스 <span>K-Science</span></a>
+<ul>
+<li><a class="item" href="/lab/">실험실</a></li>
+<li><a class="item" href="/principles/">원리</a></li>
+</ul>
+</div></nav>
 <header>
 <h1>케이 사이언스 <span style="font-size:.55em;font-weight:600;opacity:.9">K-Science</span></h1>
 <p>과학을 즐기는 학습플랫폼. 가상 과학실험실과 원리 콘텐츠, 수준별 커리큘럼을 한곳에 모은 콘텐츠 허브입니다.</p>
 </header>
-<main>
+<main id="content">
 <p class="progress" data-progress hidden></p>
+<section class="today" aria-labelledby="todayTitle">
+<p class="today-label">오늘의 실험</p>
+<h2 id="todayTitle" style="margin:0 0 4px"><a id="todayLink" href="/lab/pendulum/">진자 주기 실험</a></h2>
+<p id="todayDesc" class="sub">줄 길이를 바꾸면 진자는 얼마나 느려질까요? 먼저 예측하고 확인해 보세요.</p>
+</section>
 <h2>가상 과학실험실</h2>
 <p class="sub">슬라이더를 움직여 변수를 바꾸면 결과가 실시간으로 변합니다. 교실 화면에 띄워 함께 탐구해 보세요.</p>
 <div class="grid">
@@ -50,9 +67,11 @@ footer a{color:var(--muted)}
 <h2>원리 라이브러리</h2>
 <p class="sub">영상에서 다룬 주제를 글과 그림으로 정리한 원리 설명 모음입니다.</p>
 <div class="grid">
-<a class="card" href="/principles/"><span class="badge green">원리 설명</span><h3>생활 속 메커니즘</h3><p>MRI, 냉장고, 노이즈 캔슬링처럼 익숙한 기계 뒤에 숨은 원리를 풀어봅니다.</p></a>
-<a class="card" href="/principles/"><span class="badge green">수업 자료</span><h3>수업 활용 아이디어</h3><p>실험과 원리 설명을 수업 활동으로 연결하는 질문과 활동 아이디어를 모읍니다.</p></a>
+<a class="card" href="/principles/#refrigerator"><span class="badge green">열 · 가전</span><h3>냉장고는 차갑게 만드는 기계가 아니다</h3><p>열을 안에서 밖으로 옮기는 히트펌프와 냉매의 상태 변화.</p></a>
+<a class="card" href="/principles/#noise-cancelling"><span class="badge green">소리 · 파동</span><h3>소리를 없애려고 소리를 더한다</h3><p>노이즈 캔슬링이 반대 위상의 소리로 소음을 지우는 원리.</p></a>
+<a class="card" href="/principles/#airbag"><span class="badge green">역학 · 자동차</span><h3>에어백은 어떻게 0.03초 만에 터질까?</h3><p>충돌 감지 센서와 기체 발생 반응이 만드는 0.03초.</p></a>
 </div>
+<p><a href="/principles/">원리 글 전체 보기 →</a></p>
 
 <h2>문의</h2>
 <p>사이트와 수업 활용에 대한 문의: <a href="mailto:meister8819@gmail.com">meister8819@gmail.com</a></p>
@@ -61,11 +80,16 @@ footer a{color:var(--muted)}
 <h3>EduSub Private Uploader</h3>
 <p>EduSub Private Uploader는 운영자가 직접 관리하는 YouTube 채널에 영상을 업로드하기 위한 개인용 자동화 도구입니다. 일반 대중에게 제공되는 서비스가 아니며, 운영자 본인의 채널 계정만 연결합니다. 연결된 계정으로는 영상 업로드 외의 작업을 하지 않습니다. 문의: meister8819@gmail.com</p>
 </section>
-<footer>
-<p><a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">서비스 약관</a></p>
+<footer class="site-footer">
+<nav aria-label="하단 메뉴"><a href="/lab/">실험실</a><a href="/principles/">원리 라이브러리</a><a href="mailto:meister8819@gmail.com">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">서비스 약관</a></nav>
 <p>© 케이 사이언스 (K-Science)</p>
 </footer>
 <script src="/assets/game.js"></script>
 <script>Game.mountProgress();</script>
+<script>
+(function(){var L=[["/lab/pendulum/","진자 주기 실험","줄 길이를 바꾸면 진자는 얼마나 느려질까요? 먼저 예측하고 확인해 보세요."],["/lab/refraction/","빛의 굴절 실험","물속의 빨대가 꺾여 보이는 이유, 입사각을 바꾸며 직접 확인해 보세요."],["/lab/gas/","기체 분자 운동 실험","온도를 올리면 분자는 얼마나 빨라질까요? 압력 변화를 예측해 보세요."]];
+var d=Math.floor((Date.now()+9*36e5)/864e5),t=L[d%L.length];
+document.getElementById("todayLink").href=t[0];document.getElementById("todayLink").textContent=t[1];document.getElementById("todayDesc").textContent=t[2];})();
+</script>
 </body>
 </html>
