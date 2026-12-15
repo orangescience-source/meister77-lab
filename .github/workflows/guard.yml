@@ -1,0 +1,22 @@
+name: guard
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  protected-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: privacy/, terms/ 수정 금지 검사
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          bash scripts/guard.sh "$base" HEAD
