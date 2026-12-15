@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "_doc": "트랙. modules는 experiments/contents의 id를 순서대로.",
+  "tracks": [
+    {
+      "id": "everyday-waves",
+      "status": "planned",
+      "title": {
+        "ko": "생활 속 파동"
+      },
+      "level": "intro",
+      "audience": [
+        "student",
+        "general"
+      ],
+      "grade_band": [
+        "e56"
+      ],
+      "modules": [
+        "lab/refraction",
+        "principles/noise-cancelling",
+        "principles/qr-code"
+      ]
+    }
+  ]
+}

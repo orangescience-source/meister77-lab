@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "_doc": "실험 메타데이터. 필드는 docs/metadata.md. curriculum_codes는 원문 확인 후에만.",
+  "experiments": [
+    {
+      "id": "lab/pendulum",
+      "type": "lab",
+      "path": "/lab/pendulum/",
+      "status": "live",
+      "title": {
+        "ko": "진자 주기 실험"
+      },
+      "level": "intro",
+      "tracks": [],
+      "grade_band": [
+        "m1"
+      ],
+      "curriculum_codes": [],
+      "concepts": [
+        "pendulum",
+        "period",
+        "gravity"
+      ],
+      "duration_min": 15,
+      "audience": [
+        "student",
+        "teacher",
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false,
+      "game_key": "pendulum",
+      "blocks9": false
+    },
+    {
+      "id": "lab/refraction",
+      "type": "lab",
+      "path": "/lab/refraction/",
+      "status": "live",
+      "title": {
+        "ko": "빛의 굴절 실험"
+      },
+      "level": "intro",
+      "tracks": [],
+      "grade_band": [
+        "e56",
+        "m1"
+      ],
+      "curriculum_codes": [],
+      "concepts": [
+        "refraction",
+        "light",
+        "wave"
+      ],
+      "duration_min": 15,
+      "audience": [
+        "student",
+        "teacher",
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false,
+      "game_key": "refraction",
+      "blocks9": false
+    },
+    {
+      "id": "lab/gas",
+      "type": "lab",
+      "path": "/lab/gas/",
+      "status": "live",
+      "title": {
+        "ko": "기체 분자 운동 실험"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [
+        "m1"
+      ],
+      "curriculum_codes": [],
+      "concepts": [
+        "gas",
+        "pressure",
+        "temperature",
+        "molecular-motion"
+      ],
+      "duration_min": 15,
+      "audience": [
+        "student",
+        "teacher",
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false,
+      "game_key": "gas",
+      "blocks9": false
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "_doc": "원리(article)·생각 한끗(thinking)·스튜디오(studio) 글 메타데이터.",
+  "contents": [
+    {
+      "id": "principles/mri",
+      "type": "article",
+      "path": "/principles/#mri",
+      "status": "live",
+      "title": {
+        "ko": "MRI는 어떻게 몸속을 볼까?"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [],
+      "curriculum_codes": [],
+      "concepts": [
+        "magnetism",
+        "radio-wave",
+        "medical-imaging"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    },
+    {
+      "id": "principles/refrigerator",
+      "type": "article",
+      "path": "/principles/#refrigerator",
+      "status": "live",
+      "title": {
+        "ko": "냉장고는 차갑게 만드는 기계가 아니다"
+      },
+      "level": "intro",
+      "tracks": [],
+      "grade_band": [
+        "e56"
+      ],
+      "curriculum_codes": [],
+      "concepts": [
+        "heat-transfer",
+        "heat-pump",
+        "phase-change"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general",
+        "student"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    },
+    {
+      "id": "principles/noise-cancelling",
+      "type": "article",
+      "path": "/principles/#noise-cancelling",
+      "status": "live",
+      "title": {
+        "ko": "소리를 없애려고 소리를 더한다"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [],
+      "curriculum_codes": [],
+      "concepts": [
+        "sound",
+        "wave",
+        "interference"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    },
+    {
+      "id": "principles/touchscreen",
+      "type": "article",
+      "path": "/principles/#touchscreen",
+      "status": "live",
+      "title": {
+        "ko": "장갑을 끼면 화면이 모른 척하는 이유"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [],
+      "curriculum_codes": [],
+      "concepts": [
+        "capacitance",
+        "electricity",
+        "sensor"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    },
+    {
+      "id": "principles/qr-code",
+      "type": "article",
+      "path": "/principles/#qr-code",
+      "status": "live",
+      "title": {
+        "ko": "QR코드는 찢어져도 왜 읽힐까?"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [],
+      "curriculum_codes": [],
+      "concepts": [
+        "error-correction",
+        "information"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    },
+    {
+      "id": "principles/airbag",
+      "type": "article",
+      "path": "/principles/#airbag",
+      "status": "live",
+      "title": {
+        "ko": "에어백은 어떻게 0.03초 만에 터질까?"
+      },
+      "level": "basic",
+      "tracks": [],
+      "grade_band": [
+        "m1"
+      ],
+      "curriculum_codes": [],
+      "concepts": [
+        "inertia",
+        "chemical-reaction",
+        "sensor"
+      ],
+      "duration_min": 5,
+      "audience": [
+        "general",
+        "student"
+      ],
+      "video": {
+        "ko": null,
+        "en": null,
+        "ja": null,
+        "zh": null
+      },
+      "sns_axis": "mechanism",
+      "affiliate": false
+    }
+  ]
+}
