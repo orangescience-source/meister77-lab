@@ -47,6 +47,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
 <h1>빛의 굴절 실험</h1>
 <p class="sub">공기에서 다른 매질로 들어가는 빛이 어떻게 꺾이는지, 입사각과 매질의 굴절률을 바꾸며 관찰해 보세요.</p>
+<p class="tags"><span class="tag">물리 · 빛</span><span class="tag">초등 5~6 · 중학교</span><span class="tag">입문</span><span class="tag">⏱ 15분</span><span class="tag" data-curriculum hidden></span></p>
+
+<div class="panel" id="predict"></div>
 
 <div class="panel">
 <canvas id="cv" width="760" height="460" aria-label="빛의 굴절 시뮬레이션"></canvas>
@@ -83,7 +86,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <li>반대로 물에서 공기로 빛이 나갈 때는 어떤 일이 일어날지 예측해 보세요.</li>
 </ol>
 
-<p class="video">관련 영상: 준비 중</p>
+<details class="teacher">
+<summary>교사 가이드</summary>
+<p><strong>수업 흐름 (약 20분)</strong></p>
+<ol><li>도입 3분: 물컵 속 빨대가 꺾여 보이는 사진 보여 주기</li><li>예측 2분: 위 예측 문항 고르기</li><li>실험·미션 10분: 입사각·굴절률을 바꾸며 미션 해결, 굴절각 기록</li><li>확인·정리 5분: 확인 퀴즈, 전반사와 광섬유 연결</li></ol>
+<p><strong>자주 나오는 오개념</strong></p>
+<ul><li>"빛은 항상 같은 쪽으로 꺾인다" → 굴절률이 큰 물질로 들어가면 법선 쪽으로, 작은 물질로 나오면 법선에서 멀어지는 쪽으로 꺾여요.</li><li>"굴절률이 크면 빛이 빨라진다" → 굴절률이 클수록 빛은 그 물질 안에서 느려져요.</li></ul>
+<p><strong>전자칠판 팁</strong>: 입사각을 천천히 올리며 굴절광이 사라지는 순간을 다 같이 지켜봐요.</p>
+</details>
+
+<h2>관련 영상</h2>
+<div class="video-slot" data-video-ko=""><p class="video">관련 영상을 준비하고 있어요.</p></div>
+
+<h2>다음 실험</h2>
+<a class="next-card" href="/lab/gas/"><strong>기체 분자 운동 실험 →</strong><span>온도와 부피를 바꾸며 분자 운동과 압력을 살펴봐요.</span></a>
+<p><a href="/lab/">실험 전체 목록</a></p>
 </main>
 <footer class="site-footer">
 <nav aria-label="하단 메뉴"><a href="/lab/">실험실</a><a href="/principles/">원리 라이브러리</a><a href="mailto:meister8819@gmail.com">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">서비스 약관</a></nav>
@@ -172,12 +189,14 @@ Game.mountMissions('refraction',[
   {id:'tir',title:'전반사 만들기',hint:'방향을 매질 → 공기로 바꾸고 입사각을 임계각보다 크게 해 보세요.',check:()=>state.tir},
   {id:'diamond',title:'다이아몬드 굴절률 체험하기',hint:'굴절률을 2.35 이상으로 올려 보세요.',check:()=>state.n2>=2.35}
 ],'빛의 탐험가');
-Game.mountQuiz('refraction',{
-  question:'예측해 보세요: 물속에서 공기 쪽으로 빛을 비출 때 입사각을 계속 키우면 어떻게 될까요? 실험으로 확인한 뒤 골라 보세요.',
+var QUIZ_REFRACTION={predict:'실험하기 전에 예측해 보세요. 물속에서 공기 쪽으로 빛을 비출 때 입사각을 계속 키우면 어떻게 될까요?',
+  question:'실험 결과로 답해 보세요. 물속에서 공기 쪽으로 빛을 비출 때 입사각을 계속 키우면 어떻게 될까요?',
   options:['굴절각이 90°를 넘어 전반사가 일어난다','빛이 법선 쪽으로 더 꺾인다','아무 변화가 없다'],
   answer:0,
   explain:'임계각을 넘으면 굴절광이 사라지고 빛이 모두 반사되는 전반사가 일어납니다. 광섬유가 이 원리를 씁니다.'
-});
+};
+Game.mountPredict('refraction',QUIZ_REFRACTION);
+Game.mountQuiz('refraction',QUIZ_REFRACTION);
 </script>
 </body>
 </html>

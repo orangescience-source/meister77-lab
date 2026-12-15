@@ -7,7 +7,7 @@
 
   function blank() {
     var s = {};
-    EXPS.forEach(function (e) { s[e] = { missions: {}, quiz: false }; });
+    EXPS.forEach(function (e) { s[e] = { missions: {}, quiz: false, prediction: null, predictHit: false }; });
     return s;
   }
   function load() {
@@ -16,7 +16,11 @@
       if (!raw) return blank();
       var s = JSON.parse(raw), b = blank();
       EXPS.forEach(function (e) {
-        if (s[e]) { b[e].missions = s[e].missions || {}; b[e].quiz = !!s[e].quiz; }
+        if (s[e]) {
+          b[e].missions = s[e].missions || {}; b[e].quiz = !!s[e].quiz;
+          b[e].prediction = typeof s[e].prediction === 'number' ? s[e].prediction : null;
+          b[e].predictHit = !!s[e].predictHit;
+        }
       });
       return b;
     } catch (err) { return blank(); }
@@ -92,12 +96,16 @@
     if (!box) return;
     function render(msg) {
       var s = load(), done = s[exp].quiz;
-      var html = '<h2>🧠 예측 → 실험 → 확인 퀴즈</h2><p>' + quiz.question + '</p><div class="quiz-options">';
+      var html = '<h2>🧠 확인 퀴즈: 내 예측이 맞았을까?</h2>';
+      if (s[exp].prediction !== null && quiz.options[s[exp].prediction] !== undefined) {
+        html += '<p class="sub">처음 내 예측: <strong>' + quiz.options[s[exp].prediction] + '</strong></p>';
+      }
+      html += '<p>' + quiz.question + '</p><div class="quiz-options">';
       quiz.options.forEach(function (opt, i) {
         html += '<button type="button" class="quiz-btn" data-i="' + i + '">' + opt + '</button>';
       });
       html += '</div>';
-      if (done) html += '<p class="game-msg">✅ 퀴즈 완료 (+50점) — ' + quiz.explain + '</p>';
+      if (done) html += '<p class="game-msg">✅ 퀴즈 완료 (+50점)' + (s[exp].predictHit ? ' · 🎯 예측 적중!' : '') + ' — ' + quiz.explain + '</p>';
       else if (msg) html += '<p class="game-msg">' + msg + '</p>';
       box.innerHTML = html;
       Array.prototype.forEach.call(box.querySelectorAll('.quiz-btn'), function (btn) {
@@ -105,7 +113,11 @@
           var i = parseInt(btn.getAttribute('data-i'), 10);
           if (i === quiz.answer) {
             var s2 = load();
-            if (!s2[exp].quiz) { s2[exp].quiz = true; save(s2); }
+            if (!s2[exp].quiz) {
+              s2[exp].quiz = true;
+              s2[exp].predictHit = s2[exp].prediction === quiz.answer;
+              save(s2);
+            }
             render('');
           } else {
             render('아쉬워요! 위 실험에서 직접 바꿔 보고 다시 골라 보세요.');
@@ -114,6 +126,33 @@
       });
     }
     render('');
+  }
+
+  // 실험 전 예측 (9블록 ②). 점수 없음, 확인 퀴즈에서 적중 여부를 기록
+  // quiz: mountQuiz와 같은 객체. quiz.predict가 있으면 그 문장을 질문으로 쓴다
+  function mountPredict(exp, quiz) {
+    var box = document.getElementById('predict');
+    if (!box) return;
+    function render() {
+      var s = load(), p = s[exp].prediction, locked = s[exp].quiz;
+      var html = '<h2>🤔 먼저 예측해 보세요</h2><p>' + (quiz.predict || quiz.question) + '</p><div class="quiz-options">';
+      quiz.options.forEach(function (opt, i) {
+        html += '<button type="button" class="quiz-btn' + (p === i ? ' picked' : '') + '" data-i="' + i + '"' +
+          (locked ? ' disabled' : '') + ' aria-pressed="' + (p === i) + '">' + opt + '</button>';
+      });
+      html += '</div>';
+      if (p !== null) html += '<p class="game-msg">내 예측을 저장했어요. 아래 실험으로 확인해 보세요 ↓</p>';
+      box.innerHTML = html;
+      if (locked) return;
+      Array.prototype.forEach.call(box.querySelectorAll('.quiz-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+          var s2 = load();
+          s2[exp].prediction = parseInt(btn.getAttribute('data-i'), 10);
+          save(s2); render();
+        });
+      });
+    }
+    render();
   }
 
   // 홈/목록 진행률 표시: [data-progress] 요약, [data-exp-progress="pendulum"] 카드별
@@ -134,7 +173,7 @@
 
   window.Game = {
     load: load, save: save, stats: stats, total: total, starStr: starStr,
-    mountMissions: mountMissions, mountQuiz: mountQuiz, mountProgress: mountProgress,
+    mountMissions: mountMissions, mountQuiz: mountQuiz, mountPredict: mountPredict, mountProgress: mountProgress,
     NAMES: NAMES
   };
 })();
