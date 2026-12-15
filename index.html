@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>케이 사이언스 (K-Science) — 과학을 즐기는 학습플랫폼</title>
+<meta name="description" content="케이 사이언스(K-Science)는 가상 과학실험실, 수준별 커리큘럼, 과학 원리 콘텐츠를 한곳에 모은 학습플랫폼이자 콘텐츠 허브입니다.">
+<style>
+:root{--ink:#1c2430;--muted:#5b6572;--accent:#e86a17;--accent2:#1a7f64;--bg:#fffaf4;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:var(--ink);background:var(--bg);line-height:1.7}
+header{background:linear-gradient(135deg,#ff8a3d,#e86a17);color:#fff;padding:56px 20px 44px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(28px,6vw,44px)}
+header p{margin:0 auto;max-width:640px;opacity:.95}
+main{max-width:920px;margin:0 auto;padding:28px 20px 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.badge{display:inline-block;background:#fff1e4;color:var(--accent);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;margin-bottom:8px}
+.badge.green{background:#e4f4ef;color:var(--accent2)}
+h2{margin:34px 0 4px;font-size:23px}
+.sub{color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:24px 20px 40px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+.app-note{max-width:920px;margin:0 auto;padding:0 20px 8px;color:var(--muted);font-size:14px}
+.app-note h3{font-size:15px;margin:24px 0 4px;color:var(--ink)}
+
+.progress{font-weight:700;color:var(--accent);background:#fff1e4;border-radius:12px;padding:12px 16px}
+.card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>케이 사이언스 <span style="font-size:.55em;font-weight:600;opacity:.9">K-Science</span></h1>
+<p>과학을 즐기는 학습플랫폼. 가상 과학실험실과 원리 콘텐츠, 수준별 커리큘럼을 한곳에 모은 콘텐츠 허브입니다.</p>
+</header>
+<main>
+<p class="progress" data-progress hidden></p>
+<h2>가상 과학실험실</h2>
+<p class="sub">슬라이더를 움직여 변수를 바꾸면 결과가 실시간으로 변합니다. 교실 화면에 띄워 함께 탐구해 보세요.</p>
+<div class="grid">
+<a class="card" href="/lab/pendulum/"><span class="badge">물리 · 운동</span><h3>진자 주기 실험</h3><p>줄 길이와 각도를 바꾸며 진자가 한 번 왕복하는 시간이 어떻게 달라지는지 확인합니다.</p><span class="card-progress" data-exp-progress="pendulum"></span></a>
+<a class="card" href="/lab/refraction/"><span class="badge">물리 · 빛</span><h3>빛의 굴절 실험</h3><p>입사각과 매질의 굴절률을 바꾸며 광선이 꺾이는 방향을 관찰합니다.</p><span class="card-progress" data-exp-progress="refraction"></span></a>
+<a class="card" href="/lab/gas/"><span class="badge">화학 · 기체</span><h3>기체 분자 운동 실험</h3><p>온도와 부피를 바꾸며 분자 운동과 압력이 어떻게 변하는지 살펴봅니다.</p><span class="card-progress" data-exp-progress="gas"></span></a>
+</div>
+<p><a href="/lab/">실험 전체 목록 보기 →</a></p>
+
+<h2>원리 라이브러리</h2>
+<p class="sub">영상에서 다룬 주제를 글과 그림으로 정리한 원리 설명 모음입니다.</p>
+<div class="grid">
+<a class="card" href="/principles/"><span class="badge green">원리 설명</span><h3>생활 속 메커니즘</h3><p>MRI, 냉장고, 노이즈 캔슬링처럼 익숙한 기계 뒤에 숨은 원리를 풀어봅니다.</p></a>
+<a class="card" href="/principles/"><span class="badge green">수업 자료</span><h3>수업 활용 아이디어</h3><p>실험과 원리 설명을 수업 활동으로 연결하는 질문과 활동 아이디어를 모읍니다.</p></a>
+</div>
+
+<h2>문의</h2>
+<p>사이트와 수업 활용에 대한 문의: <a href="mailto:meister8819@gmail.com">meister8819@gmail.com</a></p>
+</main>
+<section class="app-note">
+<h3>EduSub Private Uploader</h3>
+<p>EduSub Private Uploader는 운영자가 직접 관리하는 YouTube 채널에 영상을 업로드하기 위한 개인용 자동화 도구입니다. 일반 대중에게 제공되는 서비스가 아니며, 운영자 본인의 채널 계정만 연결합니다. 연결된 계정으로는 영상 업로드 외의 작업을 하지 않습니다. 문의: meister8819@gmail.com</p>
+</section>
+<footer>
+<p><a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">서비스 약관</a></p>
+<p>© 케이 사이언스 (K-Science)</p>
+</footer>
+<script src="/assets/game.js"></script>
+<script>Game.mountProgress();</script>
+</body>
+</html>

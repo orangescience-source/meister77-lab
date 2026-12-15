@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진자 주기 실험 — 케이 사이언스 가상 과학실험실</title>
+<style>
+:root{--ink:#1c2430;--muted:#5b6572;--accent:#e86a17;--bg:#fffaf4;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:var(--ink);background:var(--bg);line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:32px 20px 56px}
+a{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+canvas{display:block;width:100%;height:auto;background:#fffdf8;border-radius:10px}
+.controls{display:grid;gap:14px;margin-top:16px}
+label{font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+label output{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.readout{font-size:18px;font-weight:700}
+.readout span{color:var(--accent)}
+.sub{color:var(--muted)}
+.video{color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+
+.game-btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.mission-list li{margin:8px 0}
+.mission-list li.done{color:var(--muted)}
+.game-status{font-size:18px;font-weight:700;color:var(--accent)}
+.game-msg{font-weight:600}
+.quiz-options{display:grid;gap:8px}
+.quiz-btn{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
+.quiz-btn:hover{border-color:var(--accent)}
+.progress{font-weight:700;color:var(--accent)}
+.card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
+<h1>진자 주기 실험</h1>
+<p class="sub">줄 길이와 처음 각도를 바꾸면서, 진자가 한 번 왕복하는 시간(주기)이 어떻게 달라지는지 관찰해 보세요.</p>
+
+<div class="panel">
+<canvas id="cv" width="760" height="440" aria-label="진자 시뮬레이션"></canvas>
+<div class="controls">
+<div>
+<label for="len">줄 길이 <output id="lenOut">1.00 m</output></label>
+<input id="len" type="range" min="0.3" max="2" step="0.05" value="1">
+</div>
+<div>
+<label for="ang">처음 각도 <output id="angOut">30°</output></label>
+<input id="ang" type="range" min="5" max="60" step="1" value="30">
+</div>
+<p class="readout">주기 T ≈ <span id="period">2.01</span> 초</p>
+</div>
+</div>
+
+<div class="panel" id="missions"></div>
+<div class="panel" id="quiz"></div>
+
+<h2>원리 설명</h2>
+<p>진자의 주기는 주로 줄 길이에 의해 결정됩니다. 각도가 크지 않을 때 주기는 <strong>T = 2π√(L/g)</strong> 로 근사할 수 있어요. 여기서 L은 줄 길이, g는 중력가속도(약 9.8 m/s²)입니다. 줄이 길어질수록 주기는 길어지고, 추의 무게는 주기에 거의 영향을 주지 않습니다. 각도가 커지면 실제 주기는 이 근사값보다 조금 길어집니다.</p>
+
+<h2>수업 활용 질문</h2>
+<ol>
+<li>줄 길이를 4배로 늘리면 주기는 몇 배가 될까요? 슬라이더로 확인해 보세요.</li>
+<li>각도만 바꿨을 때 주기가 거의 변하지 않는 이유는 무엇일까요?</li>
+<li>추의 무게를 바꿀 수 있다면 주기는 어떻게 될지 예측하고, 실제 실험으로 검증하려면 어떻게 설계해야 할까요?</li>
+</ol>
+
+<p class="video">관련 영상: 준비 중</p>
+</main>
+<script src="/assets/game.js"></script>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const lenEl=document.getElementById('len'),angEl=document.getElementById('ang');
+const lenOut=document.getElementById('lenOut'),angOut=document.getElementById('angOut'),periodEl=document.getElementById('period');
+const g=9.8;let start=performance.now();
+function params(){return{L:parseFloat(lenEl.value),deg:parseFloat(angEl.value)}}
+function updateLabels(){
+  const{L,deg}=params();
+  lenOut.textContent=L.toFixed(2)+' m';
+  angOut.textContent=deg.toFixed(0)+'°';
+  periodEl.textContent=(2*Math.PI*Math.sqrt(L/g)).toFixed(2);
+}
+lenEl.addEventListener('input',()=>{updateLabels();start=performance.now();});
+angEl.addEventListener('input',()=>{updateLabels();start=performance.now();});
+updateLabels();
+function draw(now){
+  const{L,deg}=params();
+  const T=2*Math.PI*Math.sqrt(L/g);
+  const t=(now-start)/1000;
+  const theta=(deg*Math.PI/180)*Math.cos(2*Math.PI*t/T);
+  const W=cv.width,H=cv.height,px=W/2,py=60;
+  const scale=150; // px per meter (max 2m -> 300px)
+  const x=px+Math.sin(theta)*L*scale, y=py+Math.cos(theta)*L*scale;
+  ctx.clearRect(0,0,W,H);
+  // ceiling
+  ctx.fillStyle='#e8dcc8';ctx.fillRect(px-90,py-14,180,14);
+  // dashed vertical
+  ctx.strokeStyle='#cbbfa8';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,py+L*scale+40);ctx.stroke();ctx.setLineDash([]);
+  // string
+  ctx.strokeStyle='#445';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
+  // pivot
+  ctx.fillStyle='#445';ctx.beginPath();ctx.arc(px,py,5,0,7);ctx.fill();
+  // bob
+  const grad=ctx.createRadialGradient(x-8,y-8,4,x,y,26);
+  grad.addColorStop(0,'#ffb27a');grad.addColorStop(1,'#e86a17');
+  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,24,0,7);ctx.fill();
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function periodNow(){return 2*Math.PI*Math.sqrt(params().L/g)}
+Game.mountMissions('pendulum',[
+  {id:'t2',title:'목표 주기 2.0초 맞히기',hint:'줄 길이를 조절해 주기를 1.95~2.05초 사이로 만들어 보세요.',check:()=>{const T=periodNow();return T>=1.95&&T<=2.05}},
+  {id:'slow',title:'느린 진자 만들기 (주기 2.5초 이상)',hint:'줄을 길게 늘여 보세요.',check:()=>periodNow()>=2.5},
+  {id:'fast',title:'빠른 진자 만들기 (주기 1.2초 이하)',hint:'줄을 짧게 줄여 보세요.',check:()=>periodNow()<=1.2}
+],'진자 마스터');
+Game.mountQuiz('pendulum',{
+  question:'예측해 보세요: 줄 길이를 4배로 늘리면 주기는 어떻게 될까요? 실험으로 확인한 뒤 골라 보세요.',
+  options:['주기가 4배가 된다','주기가 2배가 된다','주기는 변하지 않는다'],
+  answer:1,
+  explain:'주기는 줄 길이의 제곱근에 비례하므로, 길이가 4배면 주기는 2배가 됩니다.'
+});
+</script>
+</body>
+</html>

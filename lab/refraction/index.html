@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>빛의 굴절 실험 — 케이 사이언스 가상 과학실험실</title>
+<style>
+:root{--ink:#1c2430;--muted:#5b6572;--accent:#e86a17;--bg:#fffaf4;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:var(--ink);background:var(--bg);line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:32px 20px 56px}
+a{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+canvas{display:block;width:100%;height:auto;border-radius:10px}
+.controls{display:grid;gap:14px;margin-top:16px}
+label{font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+label output{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.readout{font-size:18px;font-weight:700}
+.readout span{color:var(--accent)}
+.sub{color:var(--muted)}
+.video{color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+
+.game-btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.mission-list li{margin:8px 0}
+.mission-list li.done{color:var(--muted)}
+.game-status{font-size:18px;font-weight:700;color:var(--accent)}
+.game-msg{font-weight:600}
+.quiz-options{display:grid;gap:8px}
+.quiz-btn{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
+.quiz-btn:hover{border-color:var(--accent)}
+.progress{font-weight:700;color:var(--accent)}
+.card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
+<h1>빛의 굴절 실험</h1>
+<p class="sub">공기에서 다른 매질로 들어가는 빛이 어떻게 꺾이는지, 입사각과 매질의 굴절률을 바꾸며 관찰해 보세요.</p>
+
+<div class="panel">
+<canvas id="cv" width="760" height="460" aria-label="빛의 굴절 시뮬레이션"></canvas>
+<div class="controls">
+<div>
+<label for="inc">입사각 (법선 기준) <output id="incOut">40°</output></label>
+<input id="inc" type="range" min="0" max="85" step="1" value="40">
+</div>
+<div>
+<label for="n2">매질의 굴절률 n₂ <output id="n2Out">1.33 (물)</output></label>
+<input id="n2" type="range" min="1" max="2.4" step="0.01" value="1.33">
+</div>
+<div>
+<label for="dir">빛의 방향</label>
+<select id="dir" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);font-size:16px">
+<option value="in" selected>공기 → 매질</option>
+<option value="out">매질 → 공기 (전반사 탐구)</option>
+</select>
+</div>
+<p class="readout" id="readout">굴절각 ≈ <span id="refr">28.9</span>°</p>
+</div>
+</div>
+
+<div class="panel" id="missions"></div>
+<div class="panel" id="quiz"></div>
+
+<h2>원리 설명</h2>
+<p>빛이 한 매질에서 다른 매질로 들어갈 때 속력이 달라지면서 진행 방향이 꺾이는 현상을 굴절이라고 합니다. 입사각 θ₁과 굴절각 θ₂ 사이에는 스넬의 법칙 <strong>n₁ sinθ₁ = n₂ sinθ₂</strong> 가 성립해요. 굴절률이 큰 매질로 들어갈수록 빛은 법선 쪽으로 더 꺾입니다. 물의 굴절률은 약 1.33, 유리는 약 1.5, 다이아몬드는 약 2.42입니다.</p>
+
+<h2>수업 활용 질문</h2>
+<ol>
+<li>입사각이 0°일 때 굴절각은 몇 도일까요? 왜 그럴까요?</li>
+<li>굴절률을 키울수록 굴절각은 어떻게 변하나요? 물속 동전이 실제보다 떠 보이는 현상과 연결해 설명해 보세요.</li>
+<li>반대로 물에서 공기로 빛이 나갈 때는 어떤 일이 일어날지 예측해 보세요.</li>
+</ol>
+
+<p class="video">관련 영상: 준비 중</p>
+</main>
+<script src="/assets/game.js"></script>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const incEl=document.getElementById('inc'),n2El=document.getElementById('n2'),dirEl=document.getElementById('dir');
+const incOut=document.getElementById('incOut'),n2Out=document.getElementById('n2Out'),refrEl=document.getElementById('refr'),readoutEl=document.getElementById('readout');
+let state={tir:false,refr:0,inc:40,n2:1.33,dir:'in',critical:null};
+function mediumName(n){
+  if(Math.abs(n-1.33)<0.03)return' (물)';
+  if(Math.abs(n-1.5)<0.05)return' (유리)';
+  if(Math.abs(n-2.42)<0.05)return' (다이아몬드)';
+  if(n<1.05)return' (공기와 비슷)';
+  return'';
+}
+function draw(){
+  const inc=parseFloat(incEl.value),nMed=parseFloat(n2El.value),dir=dirEl.value;
+  const n1=dir==='in'?1.0:nMed, n2=dir==='in'?nMed:1.0;
+  const sinR=n1*Math.sin(inc*Math.PI/180)/n2;
+  const tir=sinR>1;
+  const refr=tir?null:Math.asin(sinR)*180/Math.PI;
+  const critical=dir==='out'&&nMed>1?Math.asin(1/nMed)*180/Math.PI:null;
+  state={tir:tir,refr:refr,inc:inc,n2:nMed,dir:dir,critical:critical};
+  incOut.textContent=inc.toFixed(0)+'°';
+  n2Out.textContent=nMed.toFixed(2)+mediumName(nMed);
+  readoutEl.innerHTML=tir
+    ? '전반사 발생! 굴절광 없이 모두 반사됩니다 (임계각 ≈ '+critical.toFixed(1)+'°)'
+    : '굴절각 ≈ <span>'+refr.toFixed(1)+'</span>°'+(critical?' (임계각 ≈ '+critical.toFixed(1)+'°)':'');
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2,len=230;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=dir==='in'?'#fff6e8':'#dceefb';ctx.fillRect(0,0,W,cy);
+  ctx.fillStyle=dir==='in'?'#dceefb':'#fff6e8';ctx.fillRect(0,cy,W,H-cy);
+  ctx.fillStyle='#5b6572';ctx.font='16px system-ui';
+  ctx.fillText(dir==='in'?'공기 (n = 1.00)':'매질 (n = '+nMed.toFixed(2)+')',18,32);
+  ctx.fillText(dir==='in'?'매질 (n = '+nMed.toFixed(2)+')':'공기 (n = 1.00)',18,H-18);
+  ctx.strokeStyle='#9db8cc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  ctx.strokeStyle='#8a94a3';ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(cx,30);ctx.lineTo(cx,H-30);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#8a94a3';ctx.fillText('법선',cx+8,48);
+  const ia=inc*Math.PI/180;
+  const ix=cx-Math.sin(ia)*len,iy=cy-Math.cos(ia)*len;
+  const fx=cx+Math.sin(ia)*len,fy=cy-Math.cos(ia)*len;
+  function arrow(x,y,ang){
+    ctx.fillStyle='#e86a17';ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(x-13*Math.cos(ang-0.42),y-13*Math.sin(ang-0.42));
+    ctx.lineTo(x-13*Math.cos(ang+0.42),y-13*Math.sin(ang+0.42));
+    ctx.closePath();ctx.fill();
+  }
+  // reflected ray (strong on TIR, faint otherwise)
+  ctx.strokeStyle=tir?'#e86a17':'rgba(232,106,23,.35)';ctx.lineWidth=tir?3.5:2;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(fx,fy);ctx.stroke();
+  if(tir)arrow(fx,fy,Math.atan2(-Math.cos(ia),Math.sin(ia)));
+  // incident + refracted
+  ctx.strokeStyle='#e86a17';ctx.lineWidth=3.5;
+  ctx.beginPath();ctx.moveTo(ix,iy);ctx.lineTo(cx,cy);
+  if(!tir){
+    const ra=refr*Math.PI/180;
+    const rx=cx+Math.sin(ra)*len,ry=cy+Math.cos(ra)*len;
+    ctx.lineTo(rx,ry);ctx.stroke();
+    arrow(rx,ry,Math.atan2(Math.cos(ra),Math.sin(ra)));
+    ctx.strokeStyle='#1a7f64';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(cx,cy,64,Math.PI/2-ra,Math.PI/2);ctx.stroke();
+    ctx.fillStyle='#1a7f64';ctx.font='bold 16px system-ui';
+    ctx.fillText(refr.toFixed(1)+'°',cx+Math.sin(ra/2)*86-16,cy+Math.cos(ra/2)*86+5);
+  }else{
+    ctx.stroke();
+    ctx.fillStyle='#e86a17';ctx.font='bold 18px system-ui';
+    ctx.fillText('전반사!',cx+70,cy+44);
+  }
+  arrow(cx-Math.sin(ia)*60,cy-Math.cos(ia)*60,Math.atan2(Math.cos(ia),Math.sin(ia)));
+  ctx.strokeStyle='#1a7f64';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,64,-Math.PI/2,-Math.PI/2+ia);ctx.stroke();
+  ctx.fillStyle='#1a7f64';ctx.font='bold 16px system-ui';
+  ctx.fillText(inc.toFixed(0)+'°',cx+Math.sin(ia/2)*86-12,cy-Math.cos(ia/2)*86+5);
+  ctx.fillStyle='#e86a17';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+}
+incEl.addEventListener('input',draw);
+n2El.addEventListener('input',draw);
+dirEl.addEventListener('change',draw);
+draw();
+Game.mountMissions('refraction',[
+  {id:'bend',title:'빛을 크게 꺾기 (굴절각 20° 이하)',hint:'공기 → 매질 방향에서 입사각과 굴절률을 조절해 보세요.',check:()=>state.dir==='in'&&!state.tir&&state.refr<=20&&state.inc>=30},
+  {id:'tir',title:'전반사 만들기',hint:'방향을 매질 → 공기로 바꾸고 입사각을 임계각보다 크게 해 보세요.',check:()=>state.tir},
+  {id:'diamond',title:'다이아몬드 굴절률 체험하기',hint:'굴절률을 2.35 이상으로 올려 보세요.',check:()=>state.n2>=2.35}
+],'빛의 탐험가');
+Game.mountQuiz('refraction',{
+  question:'예측해 보세요: 물속에서 공기 쪽으로 빛을 비출 때 입사각을 계속 키우면 어떻게 될까요? 실험으로 확인한 뒤 골라 보세요.',
+  options:['굴절각이 90°를 넘어 전반사가 일어난다','빛이 법선 쪽으로 더 꺾인다','아무 변화가 없다'],
+  answer:0,
+  explain:'임계각을 넘으면 굴절광이 사라지고 빛이 모두 반사되는 전반사가 일어납니다. 광섬유가 이 원리를 씁니다.'
+});
+</script>
+</body>
+</html>
