@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "_doc": "용어집. key = 개념 태그(영어 소문자·하이픈). 다국어판 번역과 개념 태그 통일에 쓴다.",
+  "terms": {
+    "period": {
+      "ko": "주기",
+      "en": "period",
+      "def_ko": "같은 운동이 한 번 되풀이되는 데 걸리는 시간"
+    },
+    "pendulum": {
+      "ko": "진자",
+      "en": "pendulum",
+      "def_ko": "고정점에 매달려 좌우로 흔들리는 물체"
+    },
+    "gravity": {
+      "ko": "중력",
+      "en": "gravity",
+      "def_ko": "지구가 물체를 끌어당기는 힘"
+    },
+    "refraction": {
+      "ko": "굴절",
+      "en": "refraction",
+      "def_ko": "빛이 다른 물질로 들어갈 때 진행 방향이 꺾이는 현상"
+    },
+    "light": {
+      "ko": "빛",
+      "en": "light",
+      "def_ko": "눈으로 볼 수 있게 해 주는 전자기파"
+    },
+    "wave": {
+      "ko": "파동",
+      "en": "wave",
+      "def_ko": "진동이 주위로 퍼져 나가는 현상"
+    },
+    "gas": {
+      "ko": "기체",
+      "en": "gas",
+      "def_ko": "일정한 모양과 부피가 없이 퍼져 나가는 물질의 상태"
+    },
+    "pressure": {
+      "ko": "압력",
+      "en": "pressure",
+      "def_ko": "일정한 넓이에 수직으로 작용하는 힘"
+    },
+    "temperature": {
+      "ko": "온도",
+      "en": "temperature",
+      "def_ko": "물체의 차갑고 뜨거운 정도"
+    },
+    "molecular-motion": {
+      "ko": "분자 운동",
+      "en": "molecular motion",
+      "def_ko": "물질을 이루는 분자가 끊임없이 움직이는 것"
+    },
+    "heat-transfer": {
+      "ko": "열의 이동",
+      "en": "heat transfer",
+      "def_ko": "온도가 높은 곳에서 낮은 곳으로 열이 옮겨 가는 것"
+    },
+    "interference": {
+      "ko": "간섭",
+      "en": "interference",
+      "def_ko": "두 파동이 겹쳐 세지거나 약해지는 현상"
+    },
+    "inertia": {
+      "ko": "관성",
+      "en": "inertia",
+      "def_ko": "물체가 운동 상태를 그대로 유지하려는 성질"
+    },
+    "magnetism": {
+      "ko": "자기",
+      "en": "magnetism",
+      "def_ko": "자석이나 전류가 만드는, 쇠붙이를 끌어당기거나 밀어내는 성질"
+    },
+    "radio-wave": {
+      "ko": "전파",
+      "en": "radio wave",
+      "def_ko": "파장이 긴 전자기파. 통신과 MRI에 쓰인다"
+    },
+    "medical-imaging": {
+      "ko": "의료 영상",
+      "en": "medical imaging",
+      "def_ko": "몸속을 열지 않고 들여다보는 기술"
+    },
+    "heat-pump": {
+      "ko": "열펌프",
+      "en": "heat pump",
+      "def_ko": "일을 해서 열을 낮은 온도에서 높은 온도 쪽으로 옮기는 장치"
+    },
+    "phase-change": {
+      "ko": "상태 변화",
+      "en": "phase change",
+      "def_ko": "물질이 고체·액체·기체 사이에서 바뀌는 것"
+    },
+    "sound": {
+      "ko": "소리",
+      "en": "sound",
+      "def_ko": "물체의 떨림이 공기 등을 통해 전달되는 파동"
+    },
+    "capacitance": {
+      "ko": "전기 용량",
+      "en": "capacitance",
+      "def_ko": "전하를 모아 둘 수 있는 정도"
+    },
+    "electricity": {
+      "ko": "전기",
+      "en": "electricity",
+      "def_ko": "전하의 이동이나 분포로 생기는 현상"
+    },
+    "sensor": {
+      "ko": "센서",
+      "en": "sensor",
+      "def_ko": "빛·열·압력 같은 변화를 감지해 신호로 바꾸는 장치"
+    },
+    "error-correction": {
+      "ko": "오류 정정",
+      "en": "error correction",
+      "def_ko": "데이터 일부가 손상돼도 원래 정보를 되살리는 방법"
+    },
+    "information": {
+      "ko": "정보",
+      "en": "information",
+      "def_ko": "의미를 가진 데이터"
+    },
+    "chemical-reaction": {
+      "ko": "화학 반응",
+      "en": "chemical reaction",
+      "def_ko": "물질이 다른 물질로 바뀌는 변화"
+    }
+  }
+}

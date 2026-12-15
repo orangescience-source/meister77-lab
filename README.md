@@ -11,5 +11,6 @@
 - [작업 규칙](CONTRIBUTING.md): 역할 분담, 브랜치·커밋, 절대 규칙
 - [플랫폼 첫 계획 v1](docs/plan-v1.md): 승인 대기
 - [Muse 연결 안내](docs/muse-handoff.md): 배포 연결과 기존 사이트 파일 이전
+- [콘텐츠 메타데이터](docs/metadata.md): 실험·글 등록 규칙과 검사
 
 문의: meister8819@gmail.com
