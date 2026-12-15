@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기체 분자 운동 실험 — 케이 사이언스 가상 과학실험실</title>
+<style>
+:root{--ink:#1c2430;--muted:#5b6572;--accent:#e86a17;--bg:#fffaf4;--card:#fff;--line:#eadfce}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;color:var(--ink);background:var(--bg);line-height:1.7}
+main{max-width:860px;margin:0 auto;padding:32px 20px 56px}
+a{color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:18px 0}
+canvas{display:block;width:100%;height:auto;background:#fffdf8;border-radius:10px}
+.controls{display:grid;gap:14px;margin-top:16px}
+label{font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+label output{color:var(--accent);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.readout{font-size:18px;font-weight:700}
+.readout span{color:var(--accent)}
+.sub{color:var(--muted)}
+.video{color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.game-btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.mission-list li{margin:8px 0}
+.mission-list li.done{color:var(--muted)}
+.game-status{font-size:18px;font-weight:700;color:var(--accent)}
+.game-msg{font-weight:600}
+.quiz-options{display:grid;gap:8px}
+.quiz-btn{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;cursor:pointer}
+.quiz-btn:hover{border-color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
+<h1>기체 분자 운동 실험</h1>
+<p class="sub">온도와 부피를 바꾸면서 분자들의 움직임과 압력이 어떻게 달라지는지 관찰해 보세요.</p>
+
+<div class="panel">
+<canvas id="cv" width="760" height="420" aria-label="기체 분자 운동 시뮬레이션"></canvas>
+<div class="controls">
+<div>
+<label for="temp">온도 <output id="tempOut">300 K</output></label>
+<input id="temp" type="range" min="100" max="600" step="10" value="300">
+</div>
+<div>
+<label for="vol">부피 (상자 너비) <output id="volOut">1.0 L</output></label>
+<input id="vol" type="range" min="0.5" max="2" step="0.1" value="1">
+</div>
+<p class="readout">압력 개념 수치 P ∝ T/V ≈ <span id="pressure">300</span> (상대값)</p>
+</div>
+</div>
+
+<div class="panel" id="missions"></div>
+<div class="panel" id="quiz"></div>
+
+<h2>원리 설명</h2>
+<p>기체 분자는 끊임없이 빠르게 움직이며 상자 벽에 부딪히고, 이 충돌이 모여 압력이 됩니다. 온도가 높을수록 분자가 더 빠르게 움직여 벽을 세게·자주 때리므로 압력이 커집니다. 부피를 줄이면 분자가 벽에 부딪히는 횟수가 늘어 역시 압력이 커져요. 분자 수와 온도가 일정할 때 압력과 부피는 반비례한다는 것이 보일의 법칙, 부피가 일정할 때 압력과 절대온도는 비례한다는 것이 샤를의 법칙과 연결됩니다. 위 압력 수치는 <strong>P ∝ T/V</strong> 관계로 계산한 상대값입니다.</p>
+
+<h2>수업 활용 질문</h2>
+<ol>
+<li>온도를 두 배로 올리면 압력 수치는 어떻게 변하나요? 분자의 움직임과 연결해 설명해 보세요.</li>
+<li>부피를 절반으로 줄였을 때 압력이 커지는 이유를 분자 충돌 횟수로 설명해 보세요.</li>
+<li>여름철 자동차 타이어 공기압이 겨울보다 높아지는 현상을 이 실험으로 설명할 수 있을까요?</li>
+</ol>
+
+<p class="video">관련 영상: 준비 중</p>
+</main>
+<script src="/assets/game.js"></script>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const tempEl=document.getElementById('temp'),volEl=document.getElementById('vol');
+const tempOut=document.getElementById('tempOut'),volOut=document.getElementById('volOut'),pressureEl=document.getElementById('pressure');
+function params(){return{T:parseFloat(tempEl.value),V:parseFloat(volEl.value)}}
+function pressure(){const{T,V}=params();return T/V}
+function updateLabels(){
+  const{T,V}=params();
+  tempOut.textContent=T.toFixed(0)+' K';
+  volOut.textContent=V.toFixed(1)+' L';
+  pressureEl.textContent=pressure().toFixed(0);
+}
+tempEl.addEventListener('input',updateLabels);
+volEl.addEventListener('input',updateLabels);
+updateLabels();
+// molecules
+const N=60,mols=[];
+for(let i=0;i<N;i++){
+  const a=Math.random()*Math.PI*2;
+  mols.push({x:Math.random(),y:Math.random(),vx:Math.cos(a),vy:Math.sin(a)});
+}
+function boxRect(){
+  const{V}=params();
+  const W=cv.width,H=cv.height;
+  const w=260+V*200; // V 0.5..2 -> 360..660
+  return{x:(W-w)/2,y:40,w:w,h:H-90};
+}
+function draw(){
+  const{T}=params();
+  const speed=0.4+ (T-100)/500*2.2; // px per frame scale
+  const b=boxRect();
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // box
+  ctx.fillStyle='#fdf3e3';ctx.fillRect(b.x,b.y,b.w,b.h);
+  ctx.strokeStyle='#b08954';ctx.lineWidth=3;ctx.strokeRect(b.x,b.y,b.w,b.h);
+  // piston hint
+  ctx.fillStyle='#e8dcc8';ctx.fillRect(b.x+b.w-10,b.y,10,b.h);
+  mols.forEach(m=>{
+    m.x+=m.vx*speed/b.w*3; m.y+=m.vy*speed/b.h*3;
+    if(m.x<0.01){m.x=0.01;m.vx=Math.abs(m.vx)}
+    if(m.x>0.99){m.x=0.99;m.vx=-Math.abs(m.vx)}
+    if(m.y<0.02){m.y=0.02;m.vy=Math.abs(m.vy)}
+    if(m.y>0.98){m.y=0.98;m.vy=-Math.abs(m.vy)}
+    const x=b.x+m.x*b.w,y=b.y+m.y*b.h;
+    const heat=(T-100)/500;
+    ctx.fillStyle='rgb('+Math.round(60+heat*195)+','+Math.round(120-heat*40)+','+Math.round(220-heat*180)+')';
+    ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fill();
+  });
+  ctx.fillStyle='#5b6572';ctx.font='15px system-ui';
+  ctx.fillText('분자 '+N+'개 · 온도가 높을수록 빠르게 움직입니다',b.x,b.y+b.h+28);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+Game.mountMissions('gas',[
+  {id:'p600',title:'목표 압력 600 도달하기',hint:'온도를 올리거나 부피를 줄여 압력 수치를 600 이상으로 만들어 보세요.',check:()=>pressure()>=600},
+  {id:'p150',title:'압력을 150 이하로 낮추기',hint:'온도를 낮추고 부피를 키워 보세요.',check:()=>pressure()<=150},
+  {id:'hot',title:'최고 온도 600K 체험하기',hint:'온도 슬라이더를 끝까지 올려 분자 속도를 관찰하세요.',check:()=>params().T>=600}
+],'기체 탐험가');
+Game.mountQuiz('gas',{
+  question:'예측해 보세요: 온도는 그대로 두고 부피를 절반으로 줄이면 압력은 어떻게 될까요? 실험으로 확인한 뒤 골라 보세요.',
+  options:['압력이 약 2배가 된다','압력이 절반이 된다','압력은 변하지 않는다'],
+  answer:0,
+  explain:'부피가 절반이 되면 분자가 벽에 부딪히는 횟수가 늘어 압력이 약 2배가 됩니다(보일의 법칙).'
+});
+</script>
+</body>
+</html>
