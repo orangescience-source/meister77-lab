@@ -32,9 +32,18 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .progress{font-weight:700;color:var(--accent)}
 .card-progress{display:block;margin-top:10px;font-weight:700;color:var(--accent)}
 </style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
+<a class="skip" href="#content">본문 바로가기</a>
+<nav class="site-nav" aria-label="주 메뉴"><div class="wrap">
+<a class="brand" href="/">케이 사이언스 <span>K-Science</span></a>
+<ul>
+<li><a class="item" href="/lab/" aria-current="page">실험실</a></li>
+<li><a class="item" href="/principles/">원리</a></li>
+</ul>
+</div></nav>
+<main id="content">
 <p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
 <h1>진자 주기 실험</h1>
 <p class="sub">줄 길이와 처음 각도를 바꾸면서, 진자가 한 번 왕복하는 시간(주기)이 어떻게 달라지는지 관찰해 보세요.</p>
@@ -69,6 +78,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 
 <p class="video">관련 영상: 준비 중</p>
 </main>
+<footer class="site-footer">
+<nav aria-label="하단 메뉴"><a href="/lab/">실험실</a><a href="/principles/">원리 라이브러리</a><a href="mailto:meister8819@gmail.com">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">서비스 약관</a></nav>
+<p>© 케이 사이언스 (K-Science)</p>
+</footer>
 <script src="/assets/game.js"></script>
 <script>
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
