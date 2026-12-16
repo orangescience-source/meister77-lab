@@ -20,3 +20,10 @@ jobs:
             base="${{ github.event.before }}"
           fi
           bash scripts/guard.sh "$base" HEAD
+
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 콘텐츠 메타데이터 검사
+        run: python3 scripts/check_meta.py
