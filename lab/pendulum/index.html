@@ -47,6 +47,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <p><a href="/lab/">← 실험 목록</a> · <a href="/">홈으로</a></p>
 <h1>진자 주기 실험</h1>
 <p class="sub">줄 길이와 처음 각도를 바꾸면서, 진자가 한 번 왕복하는 시간(주기)이 어떻게 달라지는지 관찰해 보세요.</p>
+<p class="tags"><span class="tag">물리 · 운동</span><span class="tag">중학교</span><span class="tag">입문</span><span class="tag">⏱ 15분</span><span class="tag" data-curriculum hidden></span></p>
+
+<div class="panel" id="predict"></div>
 
 <div class="panel">
 <canvas id="cv" width="760" height="440" aria-label="진자 시뮬레이션"></canvas>
@@ -76,7 +79,21 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <li>추의 무게를 바꿀 수 있다면 주기는 어떻게 될지 예측하고, 실제 실험으로 검증하려면 어떻게 설계해야 할까요?</li>
 </ol>
 
-<p class="video">관련 영상: 준비 중</p>
+<details class="teacher">
+<summary>교사 가이드</summary>
+<p><strong>수업 흐름 (약 20분)</strong></p>
+<ol><li>도입 3분: 그네를 탈 때 줄이 길면 어떻게 느껴지는지 묻기</li><li>예측 2분: 위 예측 문항을 각자 고르고 이유 한 줄 쓰기</li><li>실험·미션 10분: 모둠별로 미션 3개 해결, 줄 길이와 주기를 표로 기록</li><li>확인·정리 5분: 확인 퀴즈, 길이 4배 → 주기 2배를 표에서 찾기</li></ol>
+<p><strong>자주 나오는 오개념</strong></p>
+<ul><li>"무거운 추가 더 빨리 흔들린다" → 주기는 추의 질량과 거의 관계없어요.</li><li>"처음 각도가 크면 주기가 훨씬 길어진다" → 작은 각도에서는 거의 같고, 각도가 아주 클 때만 조금 길어져요.</li></ul>
+<p><strong>전자칠판 팁</strong>: 슬라이더를 학생이 직접 끌게 하고, 주기 값은 화면 아래 숫자를 함께 읽어요.</p>
+</details>
+
+<h2>관련 영상</h2>
+<div class="video-slot" data-video-ko=""><p class="video">관련 영상을 준비하고 있어요.</p></div>
+
+<h2>다음 실험</h2>
+<a class="next-card" href="/lab/refraction/"><strong>빛의 굴절 실험 →</strong><span>입사각과 굴절률을 바꾸며 빛이 꺾이는 방향을 관찰해요.</span></a>
+<p><a href="/lab/">실험 전체 목록</a></p>
 </main>
 <footer class="site-footer">
 <nav aria-label="하단 메뉴"><a href="/lab/">실험실</a><a href="/principles/">원리 라이브러리</a><a href="mailto:meister8819@gmail.com">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">서비스 약관</a></nav>
@@ -128,12 +145,14 @@ Game.mountMissions('pendulum',[
   {id:'slow',title:'느린 진자 만들기 (주기 2.5초 이상)',hint:'줄을 길게 늘여 보세요.',check:()=>periodNow()>=2.5},
   {id:'fast',title:'빠른 진자 만들기 (주기 1.2초 이하)',hint:'줄을 짧게 줄여 보세요.',check:()=>periodNow()<=1.2}
 ],'진자 마스터');
-Game.mountQuiz('pendulum',{
-  question:'예측해 보세요: 줄 길이를 4배로 늘리면 주기는 어떻게 될까요? 실험으로 확인한 뒤 골라 보세요.',
+var QUIZ_PENDULUM={predict:'실험하기 전에 예측해 보세요. 줄 길이를 4배로 늘리면 진자의 주기는 어떻게 될까요?',
+  question:'실험 결과로 답해 보세요. 줄 길이를 4배로 늘리면 주기는 어떻게 될까요?',
   options:['주기가 4배가 된다','주기가 2배가 된다','주기는 변하지 않는다'],
   answer:1,
   explain:'주기는 줄 길이의 제곱근에 비례하므로, 길이가 4배면 주기는 2배가 됩니다.'
-});
+};
+Game.mountPredict('pendulum',QUIZ_PENDULUM);
+Game.mountQuiz('pendulum',QUIZ_PENDULUM);
 </script>
 </body>
 </html>
