@@ -43,7 +43,13 @@ python3 scripts/check_meta.py       # 메타데이터 형식
 GitHub Actions(`.github/workflows/guard.yml`)가 PR과 main push마다 같은 검사를 돌린다.
 
 ## 배포
-`main` 병합 시 Vercel이 자동 배포한다 (Muse 담당). 빌드 명령 없음, 출력 폴더는 저장소 루트.
+`main` 병합 시 Vercel이 자동 배포한다 (Muse 담당). PR마다 미리보기 배포가 만들어진다.
+
+- Vercel 프로젝트: `edusub-private-uploader` (사이트 전용 프로젝트를 따로 두지 않는다)
+- 도메인: `meister77.com`, `www.meister77.com`
+- 설정: Framework "Other", 빌드 명령 없음, **Output Directory = 루트(`.`)**
+- 주의: 출력 디렉터리를 `public` 등으로 바꾸면 배포가 실패한다 (PR #3·#4에서 겪은 문제).
+- 이 프로젝트는 유튜브 업로드 앱의 구글 OAuth 등록에도 쓰인다. 프로젝트를 나누거나 도메인을 옮기면 `/privacy/`, `/terms/` 주소가 흔들릴 수 있으니 하지 않는다.
 
 ## 문서
 - [작업 규칙](CONTRIBUTING.md): 역할 분담, 브랜치·커밋, 절대 규칙
