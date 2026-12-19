@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>산과 염기의 중화 반응 | 케이 사이언스</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f7f9;color:#132832;font:1rem/1.55 system-ui,sans-serif}main{max-width:62rem;margin:auto;padding:clamp(.75rem,4vw,2rem)}h1{font-size:clamp(1.65rem,5vw,2.8rem);line-height:1.2;margin:.3em 0}h2{font-size:1.2rem;margin-top:0}section{margin:1rem 0;padding:clamp(.8rem,3vw,1.4rem);background:white;border:1px solid #b5c8ce;border-radius:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}.grid section{margin:0}label{display:block;font-weight:650;margin:.55rem 0}input,select,button,textarea{font:inherit}input[type=range],textarea{width:100%}button,select{min-height:44px;padding:.45rem .7rem;border:1px solid #0b5459;border-radius:.35rem;background:white;color:#093f43}button.primary{background:#0b5459;color:#fff}button{margin:.2rem .2rem .2rem 0;cursor:pointer}:focus-visible{outline:3px solid #a74800;outline-offset:3px}svg{width:100%;height:auto;display:block}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:right;padding:.35rem .15rem;border-bottom:1px solid #b5c8ce}th:first-child,td:first-child{text-align:left}.muted{color:#36535c}.result{background:#e5f5f2;border-left:4px solid #0b5459;padding:.6rem}.tag{font-weight:700;color:#0b5459;margin:0}
+</style></head><body><main>
+<p class="tag">케이 사이언스 · 가상 탐구</p>
+<h1>중화점은 어디일까?</h1>
+<p>산의 양을 정해 두고 염기의 양만 바꾸면서, 혼합 용액의 pH가 어떻게 달라지는지 알아봅시다.</p>
+<div class="grid"><section aria-labelledby="predict"><h2 id="predict">1. 예측하기</h2>
+<label for="guess">어느 때 pH가 7에 가까울까요?</label>
+<select id="guess"><option value="">예측 선택</option><option>산이 더 많을 때</option><option>산과 염기의 양이 같을 때</option><option>염기가 더 많을 때</option></select>
+<p>같은 농도의 강산과 강염기를 가정합니다. 먼저 예측한 뒤 서로 다른 염기 부피를 세 번 이상 기록하세요.</p></section>
+<section aria-labelledby="measure"><h2 id="measure">2. 변인 조작과 측정</h2>
+<label for="acid">처음 산의 부피 (변경하면 새 실험)</label><select id="acid"><option value="10">10 mL</option><option value="20" selected>20 mL</option><option value="30">30 mL</option></select>
+<label for="base">넣은 염기 부피: <output id="amount" for="base">0 mL</output></label><input id="base" type="range" min="0" max="60" step="1" value="0">
+<div><button id="less" type="button">−1 mL</button><button id="more" type="button">+1 mL</button></div>
+<button id="record" class="primary" type="button">pH 측정·기록</button><button id="reset" type="button">기록 지우기</button>
+<p id="result" class="result" role="status">아직 측정하지 않았습니다.</p></section></div>
+<section aria-labelledby="data"><h2 id="data">3. 자료 표와 그래프</h2>
+<svg viewBox="0 0 420 225" aria-hidden="true" focusable="false"><g fill="none" stroke="#49616a"><path d="M43 15V177H404"/><path d="M43 96H404" stroke-dasharray="4 4"/></g>
+<g fill="#132832" font-size="13"><text x="13" y="19">14</text><text x="23" y="100">7</text><text x="23" y="181">0</text><text x="7" y="48">pH</text><text x="40" y="197">0</text><text x="214" y="197">30</text><text x="387" y="197">60</text><text x="160" y="219">넣은 염기 부피 (mL)</text></g><g id="points"></g></svg>
+<table><caption>측정값 (같은 부피를 다시 측정하면 갱신)</caption><thead><tr><th scope="col">염기 (mL)</th><th scope="col">pH</th><th scope="col">성질</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section aria-labelledby="explain"><h2 id="explain">4. 관찰로 설명하기</h2><label for="reason">pH 7 전후의 두 측정값을 근거로, 어느 쪽이 남았는지 설명하세요.</label><textarea id="reason" rows="3"></textarea><details><summary>원리와 모형의 한계</summary><p>산과 염기의 능력이 같은 양만큼 만나면 수소 이온과 수산화 이온이 물을 만듭니다(H⁺ + OH⁻ → H₂O). 이 모형에서는 농도가 같은 강산과 강염기를 25 °C에서 섞으므로 부피가 같을 때 pH 7입니다. 다른 산·염기 조합은 당량점이 pH 7이 아닐 수 있습니다. 가상 데이터는 희석과 물의 이온화를 포함한 이상 용액 계산이며 실제 시약이나 실험 절차를 안내하지 않습니다.</p><p><a href="https://www.nextgenscience.org/pe/ms-ps1-2-matter-and-its-interactions">NGSS MS-PS1-2</a>의 자료 분석·해석 연습입니다. pH는 해당 성취기준의 공식 평가 범위에 포함되지 않습니다.</p></details></section>
+</main><script>
+'use strict';
+const el=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+const data=new Map();
+function model(acid,base){
+ const excess=.01*(acid-base)/(acid+base);
+ const radical=Math.sqrt(excess*excess+4e-14);
+ const h=excess>=0?(excess+radical)/2:2e-14/(radical-excess);
+ return -Math.log10(h);
+}
+const category=(a,b)=>a>b?'산성':a<b?'염기성':'중성';
+function draw(){
+ const rows=el('rows'), plot=el('points');rows.replaceChildren();plot.replaceChildren();
+ if(!data.size){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.textContent='기록을 추가하면 표시됩니다.';tr.append(td);rows.append(tr);}
+ for(const [base,value] of [...data].sort((a,b)=>a[0]-b[0])){
+   const tr=document.createElement('tr');
+   for(const v of [base,value.ph.toFixed(2),value.kind]){const td=document.createElement('td');td.textContent=v;tr.append(td);}
+   rows.append(tr);
+   const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',43+361*base/60);dot.setAttribute('cy',177-162*value.ph/14);dot.setAttribute('r','4.5');dot.setAttribute('fill','#0b5459');plot.append(dot);
+ }
+}
+function sync(){const b=Number(el('base').value);el('amount').textContent=b+' mL';el('less').disabled=b===0;el('more').disabled=b===60;}
+function step(delta){el('base').value=Math.min(60,Math.max(0,Number(el('base').value)+delta));sync();}
+function clear(message){data.clear();draw();el('result').textContent=message;}
+el('base').addEventListener('input',sync);
+el('less').addEventListener('click',()=>step(-1));
+el('more').addEventListener('click',()=>step(1));
+el('acid').addEventListener('change',()=>clear('산의 부피를 변경해 새 실험을 시작했습니다.'));
+el('reset').addEventListener('click',()=>clear('측정 기록을 지웠습니다.'));
+el('record').addEventListener('click',()=>{
+ const a=Number(el('acid').value),b=Number(el('base').value);
+ const ph=model(a,b),kind=category(a,b);data.set(b,{ph,kind});
+ draw();el('result').textContent=b+' mL: pH '+ph.toFixed(2)+' ('+kind+'). 기록 '+data.size+'개.';
+});
+sync();draw();
+</script></body></html>
